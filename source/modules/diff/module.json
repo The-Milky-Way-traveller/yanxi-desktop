@@ -1,0 +1,29 @@
+{
+  "dependencies": null,
+  "interface": {
+    "description": "diff module",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "language": "go",
+  "name": "diff",
+  "owner_agent": "agent",
+  "status": "wip",
+  "version": "0.1.0"
+}

@@ -1,0 +1,434 @@
+[
+  {
+    "dependencies": [
+      "llm",
+      "tools",
+      "permission",
+      "history",
+      "mcpclient"
+    ],
+    "interface": {
+      "description": "AI Agent 编排器（tool loop、消息处理、代码生成/修改循环）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "agent",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [
+      "agent",
+      "session",
+      "message",
+      "config",
+      "mcpclient",
+      "db"
+    ],
+    "interface": {
+      "description": "HTTP API 服务器（Gin/Chi 路由），提供前端交互的 RESTful API",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "api",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [],
+    "interface": {
+      "description": "配置管理模块，负责加载/保存应用配置、API密钥、模型预设（基于viper+YAML）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "config",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [],
+    "interface": {
+      "description": "SQLite 数据库连接与迁移管理（基于 ncruces/go-sqlite3）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "db",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": null,
+    "interface": {
+      "description": "diff module",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "diff",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [
+      "db"
+    ],
+    "interface": {
+      "description": "文件编辑历史记录（追踪文件的修改/撤销操作）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "history",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [
+      "config"
+    ],
+    "interface": {
+      "description": "MCP 客户端，连接 yanxi-single 的 MCP 服务器并调用其工具",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "mcpclient",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [
+      "db"
+    ],
+    "interface": {
+      "description": "消息模型与服务（ChatMessage 的 CRUD 存储）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "message",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [],
+    "interface": {
+      "description": "LLM 模型定义 — Anthropic/OpenAI/Groq/xAI/OpenRouter/Azure/Copilot/Bedrock 共 75+ 个模型的 ID、定价、上下文窗口、能力标志",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "models",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [],
+    "interface": {
+      "description": "工具调用审批流服务，管理危险操作的确认/拒绝",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "permission",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [
+      "models"
+    ],
+    "interface": {
+      "description": "LLM 提供者客户端 — OpenAI/Anthropic/Copilot 兼容 API（含 streaming + tool use）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "provider",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [],
+    "interface": {
+      "description": "进程内事件总线（发布/订阅模式）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "pubsub",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [
+      "db"
+    ],
+    "interface": {
+      "description": "聊天会话管理（列表、创建、删除、切换）",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "session",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  },
+  {
+    "dependencies": [
+      "config",
+      "permission"
+    ],
+    "interface": {
+      "description": "Agent 工具集 — Bash/Read/Write/Edit/Grep/Glob/LS/Fetch，每种工具含权限审批",
+      "entry": "handler",
+      "input_schema": {
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "output_schema": {
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    "language": "go",
+    "name": "tools",
+    "owner_agent": "agent",
+    "status": "wip",
+    "version": "0.1.0"
+  }
+]

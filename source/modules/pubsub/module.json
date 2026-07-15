@@ -1,0 +1,29 @@
+{
+  "dependencies": [],
+  "interface": {
+    "description": "进程内事件总线（发布/订阅模式）",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "language": "go",
+  "name": "pubsub",
+  "owner_agent": "agent",
+  "status": "wip",
+  "version": "0.1.0"
+}

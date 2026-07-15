@@ -1,0 +1,29 @@
+{
+  "dependencies": [],
+  "interface": {
+    "description": "LLM 模型定义 — Anthropic/OpenAI/Groq/xAI/OpenRouter/Azure/Copilot/Bedrock 共 75+ 个模型的 ID、定价、上下文窗口、能力标志",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "language": "go",
+  "name": "models",
+  "owner_agent": "agent",
+  "status": "wip",
+  "version": "0.1.0"
+}

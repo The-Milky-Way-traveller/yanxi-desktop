@@ -1,0 +1,29 @@
+{
+  "dependencies": [],
+  "interface": {
+    "description": "工具调用审批流服务，管理危险操作的确认/拒绝",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "language": "go",
+  "name": "permission",
+  "owner_agent": "agent",
+  "status": "wip",
+  "version": "0.1.0"
+}

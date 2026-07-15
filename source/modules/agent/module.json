@@ -1,0 +1,29 @@
+{
+  "dependencies": ["provider", "tools", "permission", "history", "mcpclient"],
+  "interface": {
+    "description": "AI Agent 编排器（tool loop、消息处理、代码生成/修改循环）",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "language": "go",
+  "name": "agent",
+  "owner_agent": "agent",
+  "status": "wip",
+  "version": "0.1.0"
+}

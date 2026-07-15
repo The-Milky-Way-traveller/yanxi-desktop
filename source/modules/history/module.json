@@ -1,0 +1,29 @@
+{
+  "dependencies": ["db"],
+  "interface": {
+    "description": "文件编辑历史记录（追踪文件的修改/撤销操作）",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "language": "go",
+  "name": "history",
+  "owner_agent": "agent",
+  "status": "wip",
+  "version": "0.1.0"
+}
