@@ -1,0 +1,1510 @@
+{
+  "mtimes": {
+    "agent": "2026-07-17T03:12:57.5952567Z",
+    "api": "2026-07-17T03:13:37.8991366Z",
+    "config": "2026-07-17T03:13:15.6638135Z",
+    "db": "2026-07-17T03:13:18.390214Z",
+    "diff": "2026-07-13T09:02:18.536031Z",
+    "history": "2026-07-17T03:13:54.4314141Z",
+    "mcpclient": "2026-07-17T03:13:51.6451639Z",
+    "message": "2026-07-17T03:13:43.284931Z",
+    "models": "2026-07-17T03:13:21.0854028Z",
+    "permission": "2026-07-17T03:14:00.659669Z",
+    "provider": "2026-07-17T03:13:24.2495631Z",
+    "pubsub": "2026-07-17T03:13:49.4734667Z",
+    "session": "2026-07-17T03:13:45.3198302Z",
+    "tools": "2026-07-17T03:13:27.3915342Z"
+  },
+  "data": {
+    "ProjectDir": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop",
+    "IndexContent": "# Project INDEX\n\n## Module Registry\n\n| Module | Version | Status | Language | Interface | Dependencies |\n|--------|---------|--------|----------|-----------|-------------|\n| agent | 0.1.0 | wip | go | `handler(input) -\u003e dict` | llm, tools, permission, history, mcpclient |\n| api | 0.1.0 | wip | go | `handler(input) -\u003e dict` | agent, session, message, config, mcpclient, db |\n| config | 0.1.0 | wip | go | `handler(input) -\u003e dict` | — |\n| db | 0.1.0 | wip | go | `handler(input) -\u003e dict` | — |\n| diff | 0.1.0 | wip | go | `handler(input) -\u003e dict` | — |\n| history | 0.1.0 | wip | go | `handler(input) -\u003e dict` | db |\n| mcpclient | 0.1.0 | wip | go | `handler(input) -\u003e dict` | config |\n| message | 0.1.0 | wip | go | `handler(input) -\u003e dict` | db |\n| models | 0.1.0 | wip | go | `handler(input) -\u003e dict` | — |\n| permission | 0.1.0 | wip | go | `handler(input) -\u003e dict` | — |\n| provider | 0.1.0 | wip | go | `handler(input) -\u003e dict` | models |\n| pubsub | 0.1.0 | wip | go | `handler(input) -\u003e dict` | — |\n| session | 0.1.0 | wip | go | `handler(input) -\u003e dict` | db |\n| tools | 0.1.0 | wip | go | `handler(input) -\u003e dict` | config, permission |\n\n## Interface Convention\n\nAll modules expose `handler(input: dict) -\u003e dict`.\n",
+    "ArchitectureMD": "",
+    "ContractsJSON": "",
+    "ModuleCount": 14,
+    "HasAIExplain": true,
+    "HasINDEX": true,
+    "HasProjectMemory": true,
+    "ProjectMemory": {
+      "architecture-decisions.md": "# Architecture Decision Records\n\n## ADR Template\n\n| Field | Content |\n|-------|---------|\n| Number | ADR-001 |\n| Status | proposed / accepted / superseded / expired |\n| Date | YYYY-MM-DD |\n| Context | What problem needed a decision? |\n| Decision | What was decided? |\n| Consequences | What trade-offs were accepted? |\n| Replaced by | ADR-XXX (when superseded) |\n\n*No ADRs yet. Use memory_write(\"adr\", ...) to add one.*\n",
+      "conventions.md": "# Project Conventions\n\n## Code Style\n- handler entry: 'handler(input: dict) -\u003e dict' (Python) / 'Handler(input map[string]interface{}) map[string]interface{}' (Go)\n- Error code format: 'MODULE_ERROR_TYPE'\n- Module names: lowercase_with_underscores\n\n## Versioning\n- Fix: patch bump (1.0.0 → 1.0.1)\n- New feature (backward-compatible): minor bump (1.0.0 → 1.1.0)\n- Breaking change: major bump (1.0.0 → 2.0.0)\n\n## Workflow\n1. Read module AIexplain before editing\n2. Edit source code + bump version in module.json\n3. Run module_validate(\"\u003cname\u003e\")\n4. Run aiexplain_generate() to sync\n\n*Edit this file to add project-specific conventions.*\n",
+      "lessons-learned.md": "# Lessons Learned\n\nLessons are automatically recorded when module_validate fails or when\nschema-breaking changes are detected. Agents can also add lessons manually.\n\n*No lessons recorded yet.*\n\n- validate agent failed: Import mismatch: unused: [provider tools permission history mcpclient] [2026-07-17]\n\n- validate agent failed: Entry 'Service' not found [2026-07-17]\n\n- validate agent failed: Entry 'AgentEvent' not found [2026-07-17]\n\n- validate agent failed: Entry 'AgentEventType' not found [2026-07-17]\n\n- validate agent failed: Import mismatch: undeclared: [config message models pubsub session]; unused: [history mcpclient] [2026-07-17]\n\n- validate api failed: Import mismatch: undeclared: [history permission pubsub] [2026-07-17]\n\n- validate permission failed: Import mismatch: undeclared: [config pubsub] [2026-07-17]\n\n- validate mcpclient failed: Import mismatch: unused: [config] [2026-07-17]\n"
+    },
+    "PrimaryLanguage": "go",
+    "Warnings": null,
+    "DependencyGraph": [
+      {
+        "name": "agent",
+        "depends": [
+          "config",
+          "message",
+          "models",
+          "permission",
+          "provider",
+          "pubsub",
+          "session",
+          "tools"
+        ],
+        "dep_by": [
+          "api"
+        ]
+      },
+      {
+        "name": "api",
+        "depends": [
+          "agent",
+          "config",
+          "db",
+          "history",
+          "mcpclient",
+          "message",
+          "permission",
+          "pubsub",
+          "session"
+        ],
+        "dep_by": null
+      },
+      {
+        "name": "config",
+        "depends": [],
+        "dep_by": [
+          "agent",
+          "api",
+          "mcpclient",
+          "permission",
+          "tools"
+        ]
+      },
+      {
+        "name": "db",
+        "depends": [],
+        "dep_by": [
+          "api",
+          "history",
+          "message",
+          "session"
+        ]
+      },
+      {
+        "name": "diff",
+        "depends": null,
+        "dep_by": null
+      },
+      {
+        "name": "history",
+        "depends": [
+          "db"
+        ],
+        "dep_by": [
+          "api"
+        ]
+      },
+      {
+        "name": "mcpclient",
+        "depends": [
+          "config"
+        ],
+        "dep_by": [
+          "api"
+        ]
+      },
+      {
+        "name": "message",
+        "depends": [
+          "db"
+        ],
+        "dep_by": [
+          "agent",
+          "api"
+        ]
+      },
+      {
+        "name": "models",
+        "depends": [],
+        "dep_by": [
+          "agent",
+          "provider"
+        ]
+      },
+      {
+        "name": "permission",
+        "depends": [
+          "config",
+          "pubsub"
+        ],
+        "dep_by": [
+          "agent",
+          "api",
+          "tools"
+        ]
+      },
+      {
+        "name": "provider",
+        "depends": [
+          "models"
+        ],
+        "dep_by": [
+          "agent"
+        ]
+      },
+      {
+        "name": "pubsub",
+        "depends": [],
+        "dep_by": [
+          "agent",
+          "api",
+          "permission"
+        ]
+      },
+      {
+        "name": "session",
+        "depends": [
+          "db"
+        ],
+        "dep_by": [
+          "agent",
+          "api"
+        ]
+      },
+      {
+        "name": "tools",
+        "depends": [
+          "config",
+          "permission"
+        ],
+        "dep_by": [
+          "agent"
+        ]
+      }
+    ],
+    "CircularDeps": null,
+    "BuildOrder": [
+      "diff",
+      "api",
+      "mcpclient",
+      "history",
+      "agent",
+      "tools",
+      "session",
+      "provider",
+      "permission",
+      "pubsub",
+      "models",
+      "message",
+      "db",
+      "config"
+    ],
+    "Modules": [
+      {
+        "Name": "agent",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "config",
+          "message",
+          "models",
+          "permission",
+          "provider",
+          "pubsub",
+          "session",
+          "tools"
+        ],
+        "Interface": {
+          "calls": {
+            "config": {
+              "Get": {},
+              "handler": {}
+            },
+            "message": {
+              "handler": {}
+            },
+            "models": {
+              "GetModel": {},
+              "ModelID": {},
+              "handler": {}
+            },
+            "provider": {
+              "NewProvider": {},
+              "StreamChat": {},
+              "handler": {}
+            },
+            "session": {
+              "handler": {}
+            },
+            "tools": {
+              "handler": {}
+            }
+          },
+          "description": "agent module",
+          "entries": {
+            "NewAgent": {
+              "description": "NewAgent entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "AI Agent 编排器（tool loop、消息处理、代码生成/修改循环）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\agent\\agent.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\agent\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "api"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "api",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "agent",
+          "config",
+          "db",
+          "history",
+          "mcpclient",
+          "message",
+          "permission",
+          "pubsub",
+          "session"
+        ],
+        "Interface": {
+          "calls": {
+            "agent": {
+              "Cancel": {},
+              "IsBusy": {},
+              "Run": {},
+              "Subscribe": {}
+            },
+            "config": {
+              "UpdateAgentModel": {},
+              "WorkingDirectory": {}
+            },
+            "permission": {
+              "AutoApproveSession": {},
+              "Deny": {},
+              "Grant": {}
+            }
+          },
+          "description": "api module",
+          "entries": {
+            "NewServer": {
+              "description": "NewServer entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "HTTP API 服务器（Gin/Chi 路由），提供前端交互的 RESTful API",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\api\\api.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\api\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": null,
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "config",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [],
+        "Interface": {
+          "description": "config module",
+          "entries": {
+            "Get": {
+              "description": "Get entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "Load": {
+              "description": "Load entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "Save": {
+              "description": "Save entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "UpdateAgentModel": {
+              "description": "UpdateAgentModel entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "UpdateProviderKey": {
+              "description": "UpdateProviderKey entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "Validate": {
+              "description": "Validate entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "WorkingDirectory": {
+              "description": "WorkingDirectory entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "配置管理模块，负责加载/保存应用配置、API密钥、模型预设（基于viper+YAML）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\config\\config.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\config\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent",
+          "api",
+          "mcpclient",
+          "permission",
+          "tools"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "db",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [],
+        "Interface": {
+          "description": "db module",
+          "entries": {
+            "New": {
+              "description": "New entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "Open": {
+              "description": "Open entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "SQLite 数据库连接与迁移管理（基于 ncruces/go-sqlite3）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\db\\db.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\db\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "api",
+          "history",
+          "message",
+          "session"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "diff",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": null,
+        "Interface": {
+          "description": "diff module",
+          "entry": "handler",
+          "input_schema": {
+            "properties": {
+              "action": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "output_schema": {
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "result": {}
+            },
+            "type": "object"
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\diff\\diff.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\diff\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": null,
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "history",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "db"
+        ],
+        "Interface": {
+          "description": "history module",
+          "entries": {
+            "NewService": {
+              "description": "NewService entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "文件编辑历史记录（追踪文件的修改/撤销操作）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\history\\history.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\history\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "api"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "mcpclient",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "config"
+        ],
+        "Interface": {
+          "description": "mcpclient module",
+          "entries": {
+            "NewMCPClient": {
+              "description": "NewMCPClient entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "MCP 客户端，连接 yanxi-single 的 MCP 服务器并调用其工具",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\mcpclient\\mcpclient.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\mcpclient\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "api"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "message",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "db"
+        ],
+        "Interface": {
+          "calls": {
+            "db": {
+              "Query": {}
+            }
+          },
+          "description": "message module",
+          "entries": {
+            "NewService": {
+              "description": "NewService entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "消息模型与服务（ChatMessage 的 CRUD 存储）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\message\\message.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\message\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent",
+          "api"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "models",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [],
+        "Interface": {
+          "description": "models module",
+          "entries": {
+            "GetModel": {
+              "description": "GetModel entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "GetProviderInfo": {
+              "description": "GetProviderInfo entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "GetProviderModels": {
+              "description": "GetProviderModels entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "LLM 模型定义 — Anthropic/OpenAI/Groq/xAI/OpenRouter/Azure/Copilot/Bedrock 共 75+ 个模型的 ID、定价、上下文窗口、能力标志",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\models\\models.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\models\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent",
+          "provider"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "permission",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "config",
+          "pubsub"
+        ],
+        "Interface": {
+          "calls": {
+            "config": {
+              "WorkingDirectory": {}
+            }
+          },
+          "description": "permission module",
+          "entries": {
+            "NewPermissionService": {
+              "description": "NewPermissionService entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "工具调用审批流服务，管理危险操作的确认/拒绝",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\permission\\permission.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\permission\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent",
+          "api",
+          "tools"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "provider",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "models"
+        ],
+        "Interface": {
+          "description": "provider module",
+          "entries": {
+            "NewProvider": {
+              "description": "NewProvider entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "LLM 提供者客户端 — OpenAI/Anthropic/Copilot 兼容 API（含 streaming + tool use）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\provider\\provider.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\provider\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "pubsub",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [],
+        "Interface": {
+          "description": "pubsub module",
+          "entries": {
+            "NewBroker": {
+              "description": "NewBroker entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "NewBrokerWithOptions": {
+              "description": "NewBrokerWithOptions entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "进程内事件总线（发布/订阅模式）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\pubsub\\pubsub.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\pubsub\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent",
+          "api",
+          "permission"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "session",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "db"
+        ],
+        "Interface": {
+          "calls": {
+            "db": {
+              "Query": {}
+            }
+          },
+          "description": "session module",
+          "entries": {
+            "NewService": {
+              "description": "NewService entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "聊天会话管理（列表、创建、删除、切换）",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\session\\session.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\session\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent",
+          "api"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      },
+      {
+        "Name": "tools",
+        "Version": "0.1.0",
+        "Status": "wip",
+        "OwnerAgent": "agent",
+        "Language": "go",
+        "Dependencies": [
+          "config",
+          "permission"
+        ],
+        "Interface": {
+          "calls": {
+            "config": {
+              "WorkingDirectory": {}
+            }
+          },
+          "description": "tools module",
+          "entries": {
+            "New": {
+              "description": "New entry (auto-synced)",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "result": {}
+                },
+                "type": "object"
+              }
+            },
+            "handler": {
+              "description": "Agent 工具集 — Bash/Read/Write/Edit/Grep/Glob/LS/Fetch，每种工具含权限审批",
+              "input_schema": {
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "output_schema": {
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  },
+                  "result": {}
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "ImplPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\tools\\tools.go",
+        "ContractPath": "C:\\Users\\bhxr7\\Desktop\\Yanxi\\yanxi-desktop\\source\\modules\\tools\\module.json",
+        "AiCard": "",
+        "AiInterface": "",
+        "DependedBy": [
+          "agent"
+        ],
+        "Layer": "",
+        "Children": null,
+        "ChildCount": 0
+      }
+    ],
+    "lazy_modules": [
+      {
+        "name": "agent",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "agent module",
+        "dependencies": [
+          "config",
+          "message",
+          "models",
+          "permission",
+          "provider",
+          "pubsub",
+          "session",
+          "tools"
+        ],
+        "dependents": [
+          "api"
+        ],
+        "entry_count": 2
+      },
+      {
+        "name": "api",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "api module",
+        "dependencies": [
+          "agent",
+          "config",
+          "db",
+          "history",
+          "mcpclient",
+          "message",
+          "permission",
+          "pubsub",
+          "session"
+        ],
+        "dependents": null,
+        "entry_count": 2
+      },
+      {
+        "name": "config",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "config module",
+        "dependencies": [],
+        "dependents": [
+          "agent",
+          "api",
+          "mcpclient",
+          "permission",
+          "tools"
+        ],
+        "entry_count": 8
+      },
+      {
+        "name": "db",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "db module",
+        "dependencies": [],
+        "dependents": [
+          "api",
+          "history",
+          "message",
+          "session"
+        ],
+        "entry_count": 3
+      },
+      {
+        "name": "diff",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "diff module",
+        "dependencies": null,
+        "dependents": null,
+        "entry_count": 1
+      },
+      {
+        "name": "history",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "history module",
+        "dependencies": [
+          "db"
+        ],
+        "dependents": [
+          "api"
+        ],
+        "entry_count": 2
+      },
+      {
+        "name": "mcpclient",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "mcpclient module",
+        "dependencies": [
+          "config"
+        ],
+        "dependents": [
+          "api"
+        ],
+        "entry_count": 2
+      },
+      {
+        "name": "message",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "message module",
+        "dependencies": [
+          "db"
+        ],
+        "dependents": [
+          "agent",
+          "api"
+        ],
+        "entry_count": 2
+      },
+      {
+        "name": "models",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "models module",
+        "dependencies": [],
+        "dependents": [
+          "agent",
+          "provider"
+        ],
+        "entry_count": 4
+      },
+      {
+        "name": "permission",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "permission module",
+        "dependencies": [
+          "config",
+          "pubsub"
+        ],
+        "dependents": [
+          "agent",
+          "api",
+          "tools"
+        ],
+        "entry_count": 2
+      },
+      {
+        "name": "provider",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "provider module",
+        "dependencies": [
+          "models"
+        ],
+        "dependents": [
+          "agent"
+        ],
+        "entry_count": 2
+      },
+      {
+        "name": "pubsub",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "pubsub module",
+        "dependencies": [],
+        "dependents": [
+          "agent",
+          "api",
+          "permission"
+        ],
+        "entry_count": 3
+      },
+      {
+        "name": "session",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "session module",
+        "dependencies": [
+          "db"
+        ],
+        "dependents": [
+          "agent",
+          "api"
+        ],
+        "entry_count": 2
+      },
+      {
+        "name": "tools",
+        "version": "0.1.0",
+        "status": "wip",
+        "language": "go",
+        "description": "tools module",
+        "dependencies": [
+          "config",
+          "permission"
+        ],
+        "dependents": [
+          "agent"
+        ],
+        "entry_count": 2
+      }
+    ]
+  }
+}

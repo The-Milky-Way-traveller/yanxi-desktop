@@ -1,24 +1,47 @@
 {
-  "dependencies": ["db"],
+  "dependencies": [
+    "db"
+  ],
   "interface": {
-    "description": "文件编辑历史记录（追踪文件的修改/撤销操作）",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "description": "history module",
+    "entries": {
+      "NewService": {
+        "description": "NewService entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "handler": {
+        "description": "文件编辑历史记录（追踪文件的修改/撤销操作）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
-      },
-      "type": "object"
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

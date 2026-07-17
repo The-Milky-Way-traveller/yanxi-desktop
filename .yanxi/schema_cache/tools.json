@@ -1,0 +1,24 @@
+{
+  "interface": {
+    "description": "Agent 工具集 — Bash/Read/Write/Edit/Grep/Glob/LS/Fetch，每种工具含权限审批",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "version": "0.1.0"
+}

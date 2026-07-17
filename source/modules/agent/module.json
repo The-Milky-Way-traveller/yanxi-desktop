@@ -1,24 +1,79 @@
 {
-  "dependencies": ["provider", "tools", "permission", "history", "mcpclient"],
+  "dependencies": [
+    "config",
+    "message",
+    "models",
+    "permission",
+    "provider",
+    "pubsub",
+    "session",
+    "tools"
+  ],
   "interface": {
-    "description": "AI Agent 编排器（tool loop、消息处理、代码生成/修改循环）",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "calls": {
+      "config": {
+        "Get": {},
+        "handler": {}
+      },
+      "message": {
+        "handler": {}
+      },
+      "models": {
+        "GetModel": {},
+        "ModelID": {},
+        "handler": {}
+      },
+      "provider": {
+        "NewProvider": {},
+        "StreamChat": {},
+        "handler": {}
+      },
+      "session": {
+        "handler": {}
+      },
+      "tools": {
+        "handler": {}
+      }
+    },
+    "description": "agent module",
+    "entries": {
+      "NewAgent": {
+        "description": "NewAgent entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "handler": {
+        "description": "AI Agent 编排器（tool loop、消息处理、代码生成/修改循环）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
-      },
-      "type": "object"
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

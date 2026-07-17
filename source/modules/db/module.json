@@ -1,24 +1,62 @@
 {
   "dependencies": [],
   "interface": {
-    "description": "SQLite 数据库连接与迁移管理（基于 ncruces/go-sqlite3）",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "description": "db module",
+    "entries": {
+      "New": {
+        "description": "New entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "Open": {
+        "description": "Open entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
+        }
       },
-      "type": "object"
+      "handler": {
+        "description": "SQLite 数据库连接与迁移管理（基于 ncruces/go-sqlite3）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

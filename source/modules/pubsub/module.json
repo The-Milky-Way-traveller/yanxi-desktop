@@ -1,24 +1,62 @@
 {
   "dependencies": [],
   "interface": {
-    "description": "进程内事件总线（发布/订阅模式）",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "description": "pubsub module",
+    "entries": {
+      "NewBroker": {
+        "description": "NewBroker entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "NewBrokerWithOptions": {
+        "description": "NewBrokerWithOptions entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
+        }
       },
-      "type": "object"
+      "handler": {
+        "description": "进程内事件总线（发布/订阅模式）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

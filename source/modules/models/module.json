@@ -1,24 +1,79 @@
 {
   "dependencies": [],
   "interface": {
-    "description": "LLM 模型定义 — Anthropic/OpenAI/Groq/xAI/OpenRouter/Azure/Copilot/Bedrock 共 75+ 个模型的 ID、定价、上下文窗口、能力标志",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "description": "models module",
+    "entries": {
+      "GetModel": {
+        "description": "GetModel entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "GetProviderInfo": {
+        "description": "GetProviderInfo entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
+        }
       },
-      "type": "object"
+      "GetProviderModels": {
+        "description": "GetProviderModels entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
+        }
+      },
+      "handler": {
+        "description": "LLM 模型定义 — Anthropic/OpenAI/Groq/xAI/OpenRouter/Azure/Copilot/Bedrock 共 75+ 个模型的 ID、定价、上下文窗口、能力标志",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

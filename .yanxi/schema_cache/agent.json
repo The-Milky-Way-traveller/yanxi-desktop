@@ -1,0 +1,65 @@
+{
+  "interface": {
+    "calls": {
+      "config": {
+        "handler": {}
+      },
+      "message": {
+        "handler": {}
+      },
+      "models": {
+        "handler": {}
+      },
+      "provider": {
+        "handler": {}
+      },
+      "session": {
+        "handler": {}
+      },
+      "tools": {
+        "handler": {}
+      }
+    },
+    "description": "agent module",
+    "entries": {
+      "NewAgent": {
+        "description": "NewAgent entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
+        }
+      },
+      "handler": {
+        "description": "AI Agent 编排器（tool loop、消息处理、代码生成/修改循环）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
+    }
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,24 @@
+{
+  "interface": {
+    "description": "HTTP API 服务器（Gin/Chi 路由），提供前端交互的 RESTful API",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "version": "0.1.0"
+}

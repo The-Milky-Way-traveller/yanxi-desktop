@@ -1,0 +1,24 @@
+{
+  "interface": {
+    "description": "MCP 客户端，连接 yanxi-single 的 MCP 服务器并调用其工具",
+    "entry": "handler",
+    "input_schema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "type": "object"
+    }
+  },
+  "version": "0.1.0"
+}

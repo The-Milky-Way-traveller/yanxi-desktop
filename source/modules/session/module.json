@@ -1,24 +1,52 @@
 {
-  "dependencies": ["db"],
+  "dependencies": [
+    "db"
+  ],
   "interface": {
-    "description": "聊天会话管理（列表、创建、删除、切换）",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "calls": {
+      "db": {
+        "Query": {}
+      }
+    },
+    "description": "session module",
+    "entries": {
+      "NewService": {
+        "description": "NewService entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "handler": {
+        "description": "聊天会话管理（列表、创建、删除、切换）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
-      },
-      "type": "object"
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

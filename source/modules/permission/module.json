@@ -1,24 +1,53 @@
 {
-  "dependencies": [],
+  "dependencies": [
+    "config",
+    "pubsub"
+  ],
   "interface": {
-    "description": "工具调用审批流服务，管理危险操作的确认/拒绝",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "calls": {
+      "config": {
+        "WorkingDirectory": {}
+      }
+    },
+    "description": "permission module",
+    "entries": {
+      "NewPermissionService": {
+        "description": "NewPermissionService entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "handler": {
+        "description": "工具调用审批流服务，管理危险操作的确认/拒绝",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
-      },
-      "type": "object"
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

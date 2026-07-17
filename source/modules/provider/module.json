@@ -1,24 +1,47 @@
 {
-  "dependencies": ["models"],
+  "dependencies": [
+    "models"
+  ],
   "interface": {
-    "description": "LLM 提供者客户端 — OpenAI/Anthropic/Copilot 兼容 API（含 streaming + tool use）",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "description": "provider module",
+    "entries": {
+      "NewProvider": {
+        "description": "NewProvider entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "handler": {
+        "description": "LLM 提供者客户端 — OpenAI/Anthropic/Copilot 兼容 API（含 streaming + tool use）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
-      },
-      "type": "object"
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

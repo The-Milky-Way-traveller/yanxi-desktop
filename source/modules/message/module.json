@@ -1,24 +1,52 @@
 {
-  "dependencies": ["db"],
+  "dependencies": [
+    "db"
+  ],
   "interface": {
-    "description": "消息模型与服务（ChatMessage 的 CRUD 存储）",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "calls": {
+      "db": {
+        "Query": {}
+      }
+    },
+    "description": "message module",
+    "entries": {
+      "NewService": {
+        "description": "NewService entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "handler": {
+        "description": "消息模型与服务（ChatMessage 的 CRUD 存储）",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
-      },
-      "type": "object"
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",

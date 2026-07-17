@@ -1,24 +1,72 @@
 {
-  "dependencies": ["agent", "session", "message", "config", "mcpclient", "db"],
+  "dependencies": [
+    "agent",
+    "config",
+    "db",
+    "history",
+    "mcpclient",
+    "message",
+    "permission",
+    "pubsub",
+    "session"
+  ],
   "interface": {
-    "description": "HTTP API 服务器（Gin/Chi 路由），提供前端交互的 RESTful API",
-    "entry": "handler",
-    "input_schema": {
-      "properties": {
-        "action": {
-          "type": "string"
+    "calls": {
+      "agent": {
+        "Cancel": {},
+        "IsBusy": {},
+        "Run": {},
+        "Subscribe": {}
+      },
+      "config": {
+        "UpdateAgentModel": {},
+        "WorkingDirectory": {}
+      },
+      "permission": {
+        "AutoApproveSession": {},
+        "Deny": {},
+        "Grant": {}
+      }
+    },
+    "description": "api module",
+    "entries": {
+      "NewServer": {
+        "description": "NewServer entry (auto-synced)",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "output_schema": {
+          "properties": {
+            "result": {}
+          },
+          "type": "object"
         }
       },
-      "type": "object"
-    },
-    "output_schema": {
-      "properties": {
-        "error": {
-          "type": "string"
+      "handler": {
+        "description": "HTTP API 服务器（Gin/Chi 路由），提供前端交互的 RESTful API",
+        "input_schema": {
+          "properties": {
+            "action": {
+              "type": "string"
+            }
+          },
+          "type": "object"
         },
-        "result": {}
-      },
-      "type": "object"
+        "output_schema": {
+          "properties": {
+            "error": {
+              "type": "string"
+            },
+            "result": {}
+          },
+          "type": "object"
+        }
+      }
     }
   },
   "language": "go",
